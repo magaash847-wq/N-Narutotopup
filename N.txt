@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N×NARUTO | Official Sri Lanka Top-Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505; --card: #111111; --accent: #ff6b00; --text: #f8fafc;
+            --border: #222222; --success: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 60px; }
+
+        /* HEADER */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 8%; background: var(--card); border-bottom: 2px solid var(--accent); 
+            position: sticky; top: 0; z-index: 1000; 
+        }
+        .logo-box { display: flex; align-items: center; gap: 12px; }
+        .user-logo { width: 42px; height: 42px; border-radius: 8px; border: 1px solid var(--border); background: #000; }
+        .brand-name { font-size: 1.5rem; font-weight: 900; letter-spacing: -1px; }
+        .brand-name span { color: var(--accent); }
+
+        /* LIVE FEED */
+        .ticker { background: #1a1a1a; border-bottom: 1px solid var(--border); padding: 10px 0; overflow: hidden; white-space: nowrap; }
+        .ticker-move { display: inline-block; animation: ticker 40s linear infinite; color: var(--accent); font-weight: 700; font-size: 0.8rem; }
+        @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+
+        /* PRODUCT TILES */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .membership-card { 
+            background: var(--card); border-radius: 20px; border: 1px solid var(--border); 
+            overflow: hidden; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; position: relative; 
+        }
+        .membership-card.active { border-color: var(--accent); box-shadow: 0 0 25px rgba(255, 107, 0, 0.25); }
+        .banner-img { width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid var(--border); }
+        .card-body { padding: 15px; text-align: center; }
+        
+        /* QUANTITY CONTROLS */
+        .qty-box { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 10px; background: #000; padding: 8px; border-radius: 12px; }
+        .qty-btn { width: 30px; height: 30px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; }
+
+        /* CHECKOUT / RECEIPT AREA */
+        #action-zone { background: var(--card); border-radius: 24px; padding: 30px; border: 1px solid var(--border); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        input, select { width: 100%; background: #000; border: 1px solid var(--border); color: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+        .btn-pay { width: 100%; background: var(--accent); color: white; border: none; padding: 18px; border-radius: 12px; font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: 0.2s; }
+        .btn-pay:hover { transform: scale(1.02); opacity: 0.9; }
+
+        /* RECEIPT UI */
+        #receipt { display: none; text-align: center; border: 2px dashed var(--accent); padding: 30px; border-radius: 20px; background: #080808; }
+        .receipt-line { display: flex; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid #1a1a1a; padding-bottom: 5px; }
+        .stamp { color: var(--success); border: 3px solid var(--success); display: inline-block; padding: 5px 15px; border-radius: 8px; font-weight: 900; margin: 20px 0; transform: rotate(-5deg); }
+
+        /* REVIEWS */
+        .rev-list { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .rev-item { background: var(--card); padding: 20px; border-radius: 15px; border: 1px solid var(--border); }
+
+        @media (max-width: 768px) { .form-row, .rev-list { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-box">
+            <img src="YOUR_LOGO_URL" class="user-logo" onerror="this.src='https://via.placeholder.com/42/ff6b00/ffffff?text=N'">
+            <div class="brand-name">N<span>×</span>NARUTO</div>
+        </div>
+        <div style="color: var(--success); font-weight: 800; font-size: 0.75rem;">SERVER: ONLINE</div>
+    </nav>
+
+    <div class="ticker">
+        <div class="ticker-move">
+            [N×NARUTO] TRANSACTION: UID 551***902 bought Weekly ✅ | [N×NARUTO] TRANSACTION: UID 229***001 bought 2x Monthly ✅ | [N×NARUTO] TRANSACTION: UID 108***332 bought Super VIP ✅
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 style="margin-bottom: 25px;">Available Memberships</h2>
+        <div class="product-grid">
+            <div class="membership-card active" onclick="selectPkg(this, 'Weekly Lite', 210)">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x1r7iXQ9O6mU2iY16Vq27mS3X0P0G-H_Xw&s" class="banner-img">
+                <div class="card-body">
+                    <h3>Weekly Lite</h3>
+                    <div style="font-size: 1.3rem; font-weight: 900; color: var(--accent); margin-top: 5px;">Rs. 210</div>
+                    <div class="qty-box" onclick="event.stopPropagation()">
+                        <button class="qty-btn" onclick="adjQty(-1)">-</button>
+                        <span id="qty-text" style="font-weight: 800; min-width: 20px;">1</span>
+                        <button class="qty-btn" onclick="adjQty(1)">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="membership-card" onclick="selectPkg(this, 'Weekly', 650)">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6-6R7m9A_7i-nO7Z8vX3B7M8o-Fv8M-Z-Ww&s" class="banner-img">
+                <div class="card-body"><h3>Weekly</h3><div style="font-size: 1.3rem; font-weight: 900; color: var(--accent);">Rs. 650</div></div>
+            </div>
+            <div class="membership-card" onclick="selectPkg(this, 'Monthly', 2950)">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0-H-U-7R6m9A_7i-nO7Z8vX3B7M8o-Fv8M-Z-Ww&s" class="banner-img">
+                <div class="card-body"><h3>Monthly</h3><div style="font-size: 1.3rem; font-weight: 900; color: var(--accent);">Rs. 2,950</div></div>
+            </div>
+        </div>
+
+        <div id="action-zone">
+            <div id="checkout">
+                <h3 style="margin-bottom: 20px;">Secure Checkout</h3>
+                <div class="form-row">
+                    <input type="text" id="uid" placeholder="Player UID (e.g. 295841029)">
+                    <select id="method">
+                        <option value="LANKAQR">LANKAQR (Genie/FriMi)</option>
+                        <option value="VISA">Visa / Master Card</option>
+                    </select>
+                </div>
+                <div style="background: #000; padding: 20px; border-radius: 15px; text-align: center; margin-bottom: 20px;">
+                    <p style="color: #94a3b8;">You are buying: <span id="summary" style="color: var(--accent); font-weight: 800;">1x Weekly Lite</span></p>
+                    <h1 id="total-price" style="font-size: 2.5rem; color: var(--accent);">Rs. 210</h1>
+                </div>
+                <button class="btn-pay" onclick="processPayment()">CONFIRM PAYMENT</button>
+            </div>
+
+            <div id="receipt">
+                <h2 style="color: var(--accent);">N×NARUTO INVOICE</h2>
+                <div class="stamp">SUCCESSFUL</div>
+                <div style="margin: 20px 0;">
+                    <div class="receipt-line"><span>Order ID:</span><b id="r-id">#NX-0000</b></div>
+                    <div class="receipt-line"><span>UID:</span><b id="r-uid">--</b></div>
+                    <div class="receipt-line"><span>Product:</span><b id="r-item">--</b></div>
+                    <div class="receipt-line"><span>Method:</span><b id="r-method">--</b></div>
+                    <div class="receipt-line"><span>Time:</span><b id="r-time">--</b></div>
+                    <div class="receipt-line" style="font-size: 1.4rem; color: var(--accent); margin-top: 15px;"><span>Paid:</span><b id="r-total">--</b></div>
+                </div>
+                <button class="btn-pay" onclick="window.print()" style="background: #222;">Print Receipt (PDF)</button>
+                <button class="btn-pay" onclick="location.reload()" style="background: transparent; border: 1px solid var(--border); margin-top: 10px;">Place New Order</button>
+            </div>
+        </div>
+
+        <div class="rev-list">
+            <div class="rev-item">
+                <p style="font-style: italic; color: #cbd5e1;">"Love the new receipt system. Very professional service!"</p>
+                <div style="margin-top: 10px; font-weight: 800; color: var(--accent); font-size: 0.8rem;">Kasun T. ✅ VERIFIED</div>
+            </div>
+            <div class="rev-item">
+                <input type="text" id="rev-name" placeholder="Your Name" style="padding: 10px;">
+                <textarea id="rev-msg" placeholder="Add a review..." style="width: 100%; height: 60px; background: #000; border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 10px;"></textarea>
+                <button class="btn-pay" style="padding: 10px; font-size: 0.8rem;" onclick="addRev()">Post Review</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selPrice = 210;
+        let selQty = 1;
+        let selName = "Weekly Lite";
+
+        function selectPkg(el, name, price) {
+            document.querySelectorAll('.membership-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            
+            // Move quantity controls to active card
+            const qBox = document.querySelector('.qty-box');
+            el.querySelector('.card-body').appendChild(qBox);
+            
+            selPrice = price;
+            selName = name;
+            selQty = 1;
+            document.getElementById('qty-text').innerText = selQty;
+            updateCalc();
+        }
+
+        function adjQty(val) {
+            selQty += val;
+            if(selQty < 1) selQty = 1;
+            document.getElementById('qty-text').innerText = selQty;
+            updateCalc();
+        }
+
+        function updateCalc() {
+            document.getElementById('summary').innerText = selQty + 'x ' + selName;
+            document.getElementById('total-price').innerText = 'Rs. ' + (selPrice * selQty);
+        }
+
+        function processPayment() {
+            const uid = document.getElementById('uid').value;
+            if(!uid || uid.length < 5) return alert("Please enter a valid Player UID!");
+
+            // Fill Receipt
+            document.getElementById('r-uid').innerText = uid;
+            document.getElementById('r-item').innerText = selQty + "x " + selName;
+            document.getElementById('r-method').innerText = document.getElementById('method').value;
+            document.getElementById('r-total').innerText = "Rs. " + (selPrice * selQty);
+            document.getElementById('r-id').innerText = "#NX-" + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('r-time').innerText = new Date().toLocaleString();
+
+            // Transition
+            document.getElementById('checkout').style.display = 'none';
+            document.getElementById('receipt').style.display = 'block';
+        }
+
+        function addRev() {
+            const n = document.getElementById('rev-name').value;
+            const m = document.getElementById('rev-msg').value;
+            if(!n || !m) return alert("Fill review fields!");
+            alert("Review submitted to N×NARUTO Hub!");
+            location.reload();
+        }
+    </script>
+</body>
+</html>
